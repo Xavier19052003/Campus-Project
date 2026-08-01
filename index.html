@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+    <title>Happy National Girlfriend Day 💜</title>
+    <style>
+        :root {
+            --purple-dark: #4a154b;
+            --purple-mid: #7b2d8e;
+            --purple: #9b30ff;
+            --purple-light: #c77dff;
+            --purple-pale: #e9d5ff;
+            --pink: #ff6b9d;
+            --white: #fff5fb;
+            --bg: #1a0a1e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            height: 100vh;
+            height: 100dvh;
+            width: 100vw;
+            width: 100dvw;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+            position: relative;
+        }
+
+        /* ============ FLOATING BACKGROUND HEARTS ============ */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .float-heart {
+            position: absolute;
+            opacity: 0;
+            animation: floatUp linear infinite;
+            font-size: 1.2rem;
+            filter: blur(0.5px);
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(105vh) scale(0.3) rotate(0deg);
+            }
+            8% {
+                opacity: 0.7;
+            }
+            40% {
+                opacity: 0.5;
+            }
+            85% {
+                opacity: 0.15;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-15vh) scale(1.6) rotate(360deg);
+            }
+        }
+
+        /* ============ MAIN CONTAINER ============ */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1200px;
+        }
+
+        /* ============ SCENE (holds both screens) ============ */
+        .scene {
+            position: relative;
+            width: 90%;
+            max-width: 380px;
+            height: 70vh;
+            height: 70dvh;
+            max-height: 600px;
+            min-height: 400px;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .scene.flipped {
+            transform: rotateY(180deg);
+        }
+
+        /* ============ HEART SCREEN (Front) ============ */
+        .heart-screen {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 28px;
+            background: radial-gradient(ellipse at center, #2d1040 0%, #1a0a1e 100%);
+            border: 2px solid rgba(155, 48, 255, 0.3);
+            box-shadow:
+                0 0 60px rgba(155, 48, 255, 0.2),
+                0 0 120px rgba(155, 48, 255, 0.08),
+                inset 0 0 40px rgba(155, 48, 255, 0.05);
+            cursor: pointer;
+            transition: box-shadow 0.4s ease, border-color 0.4s ease;
+            overflow: hidden;
+        }
+
+        .heart-screen::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(155, 48, 255, 0.06) 0%, transparent 60%);
+            animation: shimmer 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+            33% {
+                transform: translate(3%, -2%);
+            }
+            66% {
+                transform: translate(-2%, 3%);
+            }
+        }
+
+        .heart-screen:active {
+            box-shadow:
+                0 0 80px rgba(155, 48, 255, 0.4),
+                0 0 160px rgba(155, 48, 255, 0.15);
+            border-color: rgba(155, 48, 255, 0.6);
+        }
+
+        /* Heart icon */
+        .heart-icon-wrapper {
+            position: relative;
+            z-index: 2;
+            animation: heartPulse 2.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(155, 48, 255, 0.7));
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .heart-screen:active .heart-icon-wrapper {
+            transform: scale(0.92);
+            filter: drop-shadow(0 0 50px rgba(200, 100, 255, 0.95));
+        }
+
+        @keyframes heartPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            14% {
+                transform: scale(1.13);
+            }
+            28% {
+                transform: scale(1);
+            }
+            42% {
+                transform: scale(1.08);
+            }
+            56% {
+                transform: scale(1);
+            }
+            70% {
+                transform: scale(1.04);
+            }
+            84% {
+                transform: scale(1);
+            }
+        }
+
+        .heart-svg {
+            width: 140px;
+            height: 140px;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 360px) {
+            .heart-svg {
+                width: 110px;
+                height: 110px;
+            }
+        }
+
+        .tap-hint {
+            position: relative;
+            z-index: 2;
+            margin-top: 22px;
+            color: rgba(199, 125, 255, 0.8);
+            font-size: 0.95rem;
+            letter-spacing: 0.06em;
+            animation: hintFade 2.5s ease-in-out infinite;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        @keyframes hintFade {
+            0%,
+            100% {
+                opacity: 0.45;
+                transform: translateY(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-6px);
+            }
+        }
+
+        /* Sparkle ring around heart */
+        .sparkle-ring {
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(155, 48, 255, 0.35);
+            animation: ringSpin 18s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @media (max-width: 360px) {
+            .sparkle-ring {
+                width: 135px;
+                height: 135px;
+            }
+        }
+
+        @keyframes ringSpin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .sparkle-dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #c77dff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #c77dff, 0 0 20px #9b30ff;
+            animation: dotGlow 1.8s ease-in-out infinite;
+        }
+
+        .sparkle-dot:nth-child(1) {
+            top: -3px;
+            left: 50%;
+            animation-delay: 0s;
+        }
+        .sparkle-dot:nth-child(2) {
+            top: 50%;
+            right: -3px;
+            animation-delay: 0.45s;
+        }
+        .sparkle-dot:nth-child(3) {
+            bottom: -3px;
+            left: 50%;
+            animation-delay: 0.9s;
+        }
+        .sparkle-dot:nth-child(4) {
+            top: 50%;
+            left: -3px;
+            animation-delay: 1.35s;
+        }
+
+        @keyframes dotGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 6px #c77dff, 0 0 14px #9b30ff;
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 16px #e9d5ff, 0 0 32px #c77dff;
+                transform: scale(1.9);
+            }
+        }
+
+        /* ============ NOTE SCREEN (Back) ============ */
+        .note-screen {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 28px;
+            background: radial-gradient(ellipse at center, #2d1040 0%, #1a0a1e 100%);
+            border: 2px solid rgba(155, 48, 255, 0.4);
+            box-shadow:
+                0 0 60px rgba(155, 48, 255, 0.25),
+                0 0 120px rgba(155, 48, 255, 0.1),
+                inset 0 0 50px rgba(155, 48, 255, 0.06);
+            overflow: hidden;
+        }
+
+        .note-screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 25%, rgba(199, 125, 255, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 75% 70%, rgba(255, 107, 157, 0.06) 0%, transparent 45%);
+            pointer-events: none;
+        }
+
+        /* Scrollable content area */
+        .note-content {
+            position: relative;
+            z-index: 2;
+            flex: 1 1 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px 24px 20px 24px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .note-small-heart {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            animation: heartPulse 2.2s ease-in-out infinite;
+            display: inline-block;
+            filter: drop-shadow(0 0 12px rgba(155, 48, 255, 0.6));
+            flex-shrink: 0;
+        }
+
+        .note-title {
+            font-size: 1.3rem;
+            color: #c77dff;
+            letter-spacing: 0.08em;
+            margin-bottom: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        .note-message {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #e9d5ff 0%, #c77dff 30%, #ff6b9d 70%, #ffb3c6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            filter: drop-shadow(0 0 18px rgba(155, 48, 255, 0.4));
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 360px) {
+            .note-message {
+                font-size: 1.55rem;
+            }
+            .note-title {
+                font-size: 1.05rem;
+            }
+        }
+
+        .note-divider {
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c77dff, #ff6b9d, transparent);
+            margin: 16px auto;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .note-subtitle {
+            color: rgba(233, 213, 255, 0.8);
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.5;
+            flex-shrink: 0;
+        }
+
+        /* Button area - always visible at bottom */
+        .note-btn-area {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 24px 24px 24px;
+            background: linear-gradient(to top, rgba(26, 10, 30, 0.95) 0%, rgba(26, 10, 30, 0.7) 60%, transparent 100%);
+        }
+
+        /* Back button */
+        .back-btn {
+            background: rgba(155, 48, 255, 0.15);
+            border: 1.5px solid rgba(155, 48, 255, 0.45);
+            color: #c77dff;
+            padding: 10px 26px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            animation: fadeInUp 0.7s ease-out 0.55s both;
+            -webkit-tap-highlight-color: transparent;
+            white-space: nowrap;
+        }
+
+        .back-btn:active {
+            background: rgba(155, 48, 255, 0.3);
+            border-color: rgba(200, 125, 255, 0.7);
+            box-shadow: 0 0 24px rgba(155, 48, 255, 0.35);
+            transform: scale(0.95);
+        }
+
+        /* Confetti burst */
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10;
+            animation: confettiFall ease-out forwards;
+            font-size: 1.4rem;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            70% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.3);
+            }
+        }
+
+        /* ============ RESPONSIVE FINE-TUNING ============ */
+        @media (min-width: 768px) {
+            .scene {
+                height: 65vh;
+                height: 65dvh;
+                max-height: 550px;
+            }
+            .heart-svg {
+                width: 150px;
+                height: 150px;
+            }
+            .sparkle-ring {
+                width: 185px;
+                height: 185px;
+            }
+            .note-message {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-height: 650px) {
+            .scene {
+                height: 78vh;
+                height: 78dvh;
+                min-height: 340px;
+                max-height: 500px;
+            }
+            .heart-svg {
+                width: 105px;
+                height: 105px;
+            }
+            .sparkle-ring {
+                width: 130px;
+                height: 130px;
+            }
+            .note-message {
+                font-size: 1.5rem;
+            }
+            .tap-hint {
+                font-size: 0.8rem;
+                margin-top: 14px;
+            }
+            .note-content {
+                padding: 20px 18px 12px 18px;
+            }
+            .note-btn-area {
+                padding: 12px 18px 18px 18px;
+            }
+            .note-subtitle {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating background hearts -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Main container -->
+    <div class="main-container">
+        <div class="scene" id="scene">
+            <!-- FRONT: Heart Screen -->
+            <div class="heart-screen" id="heartScreen" aria-label="Tap the purple heart">
+                <div class="sparkle-ring">
+                    <div class="sparkle-dot"></div>
+                    <div class="sparkle-dot"></div>
+                    <div class="sparkle-dot"></div>
+                    <div class="sparkle-dot"></div>
+                </div>
+                <div class="heart-icon-wrapper">
+                    <svg class="heart-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="heartGrad" cx="50%" cy="30%" r="60%">
+                                <stop offset="0%" stop-color="#d89cff" />
+                                <stop offset="40%" stop-color="#9b30ff" />
+                                <stop offset="100%" stop-color="#5c1a8a" />
+                            </radialGradient>
+                            <filter id="heartGlow">
+                                <feGaussianBlur stdDeviation="3" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <path d="M50 88
+                        C24 65 5 48 5 32
+                        C5 18 16 8 28 8
+                        C36 8 43 13 50 22
+                        C57 13 64 8 72 8
+                        C84 8 95 18 95 32
+                        C95 48 76 65 50 88Z"
+                        fill="url(#heartGrad)"
+                        filter="url(#heartGlow)"
+                        stroke="rgba(255,255,255,0.25)"
+                        stroke-width="1.2" />
+                        <path d="M50 80
+                        C28 60 12 45 12 32
+                        C12 20 21 13 28 13
+                        C35 13 41 17 50 28
+                        C59 17 65 13 72 13
+                        C79 13 88 20 88 32
+                        C88 45 72 60 50 80Z"
+                        fill="none"
+                        stroke="rgba(255,255,255,0.2)"
+                        stroke-width="0.8"
+                        stroke-dasharray="3 6" />
+                    </svg>
+                </div>
+                <p class="tap-hint">✨ tap the heart ✨</p>
+            </div>
+
+            <!-- BACK: Note Screen -->
+            <div class="note-screen" id="noteScreen">
+                <div class="note-content">
+                    <div class="note-small-heart">💜</div>
+                    <p class="note-title">National Girlfriend Day</p>
+                    <h1 class="note-message">Happy National<br>Girlfriend Day</h1>
+                    <div class="note-divider"></div>
+                    <p class="note-subtitle">Happy National Girlfriend day to my beautiful angel, I love you so so so so sooo much, you mean the world and everything to me, and I love you from the apex of my heart and im so glad youre in my life 💜💫</p>
+                </div>
+                <div class="note-btn-area">
+                    <button class="back-btn" id="backBtn" aria-label="Go back">← back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ============ DOM ELEMENTS ============
+            const scene = document.getElementById('scene');
+            const heartScreen = document.getElementById('heartScreen');
+            const backBtn = document.getElementById('backBtn');
+            const floatingContainer = document.getElementById('floatingHearts');
+
+            // ============ STATE ============
+            let isFlipped = false;
+
+            // ============ FLIP FUNCTIONS ============
+            function flipToNote() {
+                if (isFlipped) return;
+                isFlipped = true;
+                scene.classList.add('flipped');
+                spawnConfetti();
+                // Haptic feedback if supported
+                if (navigator.vibrate) {
+                    navigator.vibrate([15, 40, 15]);
+                }
+            }
+
+            function flipBack() {
+                if (!isFlipped) return;
+                isFlipped = false;
+                scene.classList.remove('flipped');
+                if (navigator.vibrate) {
+                    navigator.vibrate(10);
+                }
+            }
+
+            // ============ EVENT LISTENERS ============
+            heartScreen.addEventListener('click', (e) => {
+                e.preventDefault();
+                flipToNote();
+            });
+
+            // Also support touch for mobile
+            heartScreen.addEventListener('touchend', (e) => {
+                e.preventDefault();
+                flipToNote();
+            });
+
+            backBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                flipBack();
+            });
+
+            backBtn.addEventListener('touchend', (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                flipBack();
+            });
+
+            // Prevent note screen clicks from bubbling
+            const noteScreen = document.getElementById('noteScreen');
+            noteScreen.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+            noteScreen.addEventListener('touchend', (e) => {
+                e.stopPropagation();
+            });
+
+            // ============ FLOATING BACKGROUND HEARTS ============
+            const heartEmojis = ['💜', '💕', '💗', '💖', '🫶', '💝', '✨', '💫', '🌸', '🪻'];
+
+            function createFloatingHeart() {
+                const el = document.createElement('span');
+                el.classList.add('float-heart');
+                el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                el.style.left = Math.random() * 92 + '%';
+                el.style.fontSize = (Math.random() * 1.6 + 0.7) + 'rem';
+                el.style.animationDuration = (Math.random() * 9 + 8) + 's';
+                el.style.animationDelay = '0s';
+                floatingContainer.appendChild(el);
+
+                // Remove after animation ends
+                const duration = parseFloat(el.style.animationDuration) * 1000;
+                setTimeout(() => {
+                    if (el.parentNode) {
+                        el.remove();
+                    }
+                }, duration + 300);
+            }
+
+            // Spawn hearts periodically
+            function spawnFloatingHearts() {
+                // Initial burst
+                for (let i = 0; i < 7; i++) {
+                    setTimeout(() => createFloatingHeart(), i * 250);
+                }
+                // Continuous spawn
+                setInterval(() => {
+                    const count = floatingContainer.children.length;
+                    if (count < 12) {
+                        createFloatingHeart();
+                    }
+                }, 1400);
+            }
+
+            // ============ CONFETTI ON FLIP ============
+            function spawnConfetti() {
+                const confettiEmojis = ['💜', '💕', '✨', '💖', '🎀', '💗', '🌸', '🪻', '💝', '💫', '🥰', '💘'];
+                const body = document.body;
+
+                for (let i = 0; i < 30; i++) {
+                    const piece = document.createElement('span');
+                    piece.classList.add('confetti-piece');
+                    piece.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+                    piece.style.position = 'fixed';
+                    piece.style.left = '50%';
+                    piece.style.top = '45%';
+                    piece.style.fontSize = (Math.random() * 1.6 + 1) + 'rem';
+                    piece.style.setProperty('--dx', (Math.random() - 0.5) * 350 + 'px');
+                    piece.style.setProperty('--dy', (Math.random() * -300 - 80) + 'px');
+                    piece.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+                    piece.style.animationDuration = (Math.random() * 1.2 + 1.1) + 's';
+                    piece.style.pointerEvents = 'none';
+                    piece.style.zIndex = '10';
+                    body.appendChild(piece);
+
+                    // Clean up
+                    const dur = parseFloat(piece.style.animationDuration) * 1000;
+                    setTimeout(() => {
+                        if (piece.parentNode) piece.remove();
+                    }, dur + 200);
+                }
+            }
+
+            // ============ INIT ============
+            function init() {
+                spawnFloatingHearts();
+                // Prevent double-tap zoom on heart
+                heartScreen.addEventListener('touchstart', function(e) {
+                    if (e.touches.length > 1) {
+                        e.preventDefault();
+                    }
+                }, { passive: false });
+
+                // Prevent accidental scroll/zoom
+                document.addEventListener('gesturestart', function(e) {
+                    e.preventDefault();
+                });
+                document.addEventListener('gesturechange', function(e) {
+                    e.preventDefault();
+                });
+                document.addEventListener('gestureend', function(e) {
+                    e.preventDefault();
+                });
+            }
+
+            // ============ START ============
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+
+            // Log for debug
+            console.log('💜 Purple Heart ready — tap the heart to reveal the message!');
+        })();
+    </script>
+</body>
+</html>
